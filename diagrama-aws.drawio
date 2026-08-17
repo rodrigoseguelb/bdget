@@ -1,0 +1,201 @@
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="Bob" version="21.0.0" type="device">
+  <diagram name="Arquitectura AWS - bdget" id="bdget-aws-architecture">
+    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ============================================================ -->
+        <!-- TITULO                                                        -->
+        <!-- ============================================================ -->
+        <mxCell id="title" value="Arquitectura de Despliegue AWS — bdget" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#1f2328;" vertex="1" parent="1">
+          <mxGeometry x="427" y="30" width="800" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ZONA: DEVELOPER                                               -->
+        <!-- ============================================================ -->
+        <mxCell id="zone-dev" value="Developer" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.cisco.sites.generic_building;sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;align=center;verticalAlign=top;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="130" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dev-label" value="Developer" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="215" width="80" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="dev-action" value="git push&#xa;branch: main" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=10;fontColor=#57606a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="235" width="80" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ZONA: GITHUB ACTIONS                                          -->
+        <!-- ============================================================ -->
+        <mxCell id="zone-gh" value="GitHub Actions (CI/CD)" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=13;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="100" width="460" height="390" as="geometry" />
+        </mxCell>
+
+        <!-- Paso 1: Checkout -->
+        <mxCell id="gh-step1" value="① Checkout código" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="zone-gh">
+          <mxGeometry x="30" y="50" width="180" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Paso 2: Inyectar secretos -->
+        <mxCell id="gh-step2" value="② Inyectar Secrets (sed)&#xa;DB_URL · DB_USERNAME · DB_PASSWORD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="zone-gh">
+          <mxGeometry x="30" y="110" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Paso 3: Build Docker -->
+        <mxCell id="gh-step3" value="③ docker build&#xa;JAR + Oracle Wallet → imagen" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="zone-gh">
+          <mxGeometry x="30" y="180" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Paso 4: Push DockerHub -->
+        <mxCell id="gh-step4" value="④ docker push&#xa;→ DockerHub :latest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="zone-gh">
+          <mxGeometry x="30" y="250" width="180" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- Paso 5: SSH deploy -->
+        <mxCell id="gh-step5" value="⑤ SSH → EC2&#xa;docker pull + docker run&#xa;puerto 8080" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="zone-gh">
+          <mxGeometry x="30" y="320" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- GitHub Secrets box -->
+        <mxCell id="gh-secrets" value="GitHub Secrets&#xa;DB_URL · DB_USERNAME · DB_PASSWORD&#xa;DOCKERHUB_USERNAME · DOCKERHUB_TOKEN&#xa;AWS_ACCESS_KEY_ID · AWS_SECRET_ACCESS_KEY&#xa;AWS_SESSION_TOKEN&#xa;EC2_SSH_KEY · EC2_HOST · USER_SERVER" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="zone-gh">
+          <mxGeometry x="240" y="50" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Credentials box -->
+        <mxCell id="gh-awscreds" value="aws-actions/configure-aws-credentials&#xa;Region: us-east-1&#xa;(Session Token support)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;" vertex="1" parent="zone-gh">
+          <mxGeometry x="240" y="190" width="200" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Flechas dentro de GH Actions -->
+        <mxCell id="e-gh12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" source="gh-step1" target="gh-step2" parent="zone-gh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-gh23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" source="gh-step2" target="gh-step3" parent="zone-gh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-gh34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" source="gh-step3" target="gh-step4" parent="zone-gh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-gh45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" edge="1" source="gh-step4" target="gh-step5" parent="zone-gh">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ZONA: DOCKERHUB                                               -->
+        <!-- ============================================================ -->
+        <mxCell id="zone-docker" value="DockerHub" style="swimlane;startSize=30;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="540" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="docker-registry" value="Registry&#xa;my-app:latest&#xa;(imagen multi-stage)" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecr;labelBackgroundColor=#ffffff;sketch=0;fontStyle=0;fillColor=#ED7100;strokeColor=none;fontSize=11;" vertex="1" parent="zone-docker">
+          <mxGeometry x="70" y="40" width="60" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ZONA: AWS                                                     -->
+        <!-- ============================================================ -->
+        <mxCell id="zone-aws" value="AWS (us-east-1)" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="750" y="100" width="460" height="430" as="geometry" />
+        </mxCell>
+
+        <!-- VPC -->
+        <mxCell id="aws-vpc" value="VPC" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#8C4FFF;fillColor=#F4F6F6;verticalAlign=top;align=center;spacingTop=25;fontSize=13;fontStyle=1;dashed=0;fontColor=#8C4FFF;" vertex="1" parent="zone-aws">
+          <mxGeometry x="20" y="40" width="420" height="340" as="geometry" />
+        </mxCell>
+
+        <!-- Security Group -->
+        <mxCell id="aws-sg" value="Security Group&#xa;Inbound: 22 (SSH), 8080 (HTTP)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;strokeColor=#DD344C;fillColor=none;verticalAlign=top;align=center;spacingTop=25;fontSize=11;dashed=1;fontColor=#DD344C;" vertex="1" parent="aws-vpc">
+          <mxGeometry x="20" y="40" width="380" height="280" as="geometry" />
+        </mxCell>
+
+        <!-- EC2 Instance -->
+        <mxCell id="aws-ec2" value="EC2 Instance&#xa;(Amazon Linux / Ubuntu)" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;labelBackgroundColor=#ffffff;sketch=0;fontStyle=1;fillColor=#ED7100;strokeColor=none;fontSize=11;" vertex="1" parent="aws-sg">
+          <mxGeometry x="40" y="50" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2-label" value="EC2 Host&#xa;IP: EC2_HOST" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;" vertex="1" parent="aws-sg">
+          <mxGeometry x="110" y="55" width="150" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Docker en EC2 -->
+        <mxCell id="ec2-docker" value="Docker Runtime&#xa;Contenedor: my-app&#xa;Puerto 8080:8080&#xa;ENV TNS_ADMIN=/app/wallet" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;" vertex="1" parent="aws-sg">
+          <mxGeometry x="30" y="140" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Spring Boot app dentro del contenedor -->
+        <mxCell id="ec2-spring" value="Spring Boot 3 App&#xa;:8080&#xa;StudentController&#xa;→ Service → Repository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10;" vertex="1" parent="aws-sg">
+          <mxGeometry x="245" y="140" width="120" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ZONA: ORACLE CLOUD                                            -->
+        <!-- ============================================================ -->
+        <mxCell id="zone-oracle" value="Oracle Cloud" style="swimlane;startSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;fontStyle=1;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="750" y="580" width="460" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="oracle-db" value="Oracle Autonomous Database&#xa;Conexión mTLS (ojdbc11)&#xa;Wallet: Wallet_N72BZHZWYZGTE7OH&#xa;Tabla: STUDENT (id, name)" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;labelBackgroundColor=#ffffff;sketch=0;fontStyle=0;fillColor=#C7131F;strokeColor=none;fontSize=11;" vertex="1" parent="zone-oracle">
+          <mxGeometry x="170" y="40" width="120" height="90" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ZONA: SPRING CLOUD CONFIG (opcional)                          -->
+        <!-- ============================================================ -->
+        <mxCell id="zone-config" value="Spring Cloud Config Server&#xa;(Opcional — :8888)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="580" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- ZONA: CLIENTE HTTP                                            -->
+        <!-- ============================================================ -->
+        <mxCell id="zone-client" value="Cliente HTTP&#xa;(Navegador / Postman / Frontend)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1270" y="270" width="220" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- CONEXIONES PRINCIPALES                                        -->
+        <!-- ============================================================ -->
+
+        <!-- Developer → GitHub Actions -->
+        <mxCell id="e-dev-gh" value="git push main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;strokeWidth=2;strokeColor=#6c8ebf;" edge="1" source="zone-dev" target="zone-gh" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- GitHub Actions → DockerHub (push) -->
+        <mxCell id="e-gh-docker" value="docker push :latest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.15;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;strokeColor=#6c8ebf;dashed=0;" edge="1" source="zone-gh" target="zone-docker" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- GitHub Actions → EC2 (SSH deploy) -->
+        <mxCell id="e-gh-ec2" value="SSH deploy&#xa;docker pull + docker run" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.75;entryX=0;entryY=0.75;strokeWidth=2;strokeColor=#d6b656;" edge="1" source="zone-gh" target="zone-aws" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DockerHub → EC2 (pull) -->
+        <mxCell id="e-docker-ec2" value="docker pull :latest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0.1;entryY=1;strokeWidth=2;strokeColor=#6c8ebf;dashed=1;" edge="1" source="zone-docker" target="zone-aws" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="600" />
+              <mxPoint x="500" y="480" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- EC2 → Oracle DB (JDBC mTLS) -->
+        <mxCell id="e-ec2-oracle" value="JDBC + mTLS&#xa;(Oracle Wallet)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;strokeColor=#b85450;" edge="1" source="zone-aws" target="zone-oracle" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Client → EC2 (HTTP) -->
+        <mxCell id="e-client-ec2" value="HTTP :8080&#xa;GET|POST|PUT|DELETE /students" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.4;strokeWidth=2;strokeColor=#82b366;" edge="1" source="zone-client" target="zone-aws" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Config Server → EC2 (opcional) -->
+        <mxCell id="e-config-ec2" value="fetch config&#xa;(fail-fast=false)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.9;strokeWidth=1;strokeColor=#9673a6;dashed=1;" edge="1" source="zone-config" target="zone-aws" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
