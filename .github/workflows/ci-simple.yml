@@ -30,6 +30,9 @@ jobs:
           distribution: 'temurin'
           cache: maven
 
+      - name: Dar permisos de ejecución al Maven Wrapper
+        run: chmod +x mvnw
+
       - name: Compilar sin ejecutar tests
         run: ./mvnw clean compile -q
 
@@ -61,6 +64,9 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           cache: maven
+
+      - name: Dar permisos de ejecución al Maven Wrapper
+        run: chmod +x mvnw
 
       - name: Ejecutar tests y generar reporte JaCoCo
         run: ./mvnw test -q
